@@ -350,6 +350,17 @@ describe('Testing Markdown Builder: enums', () => {
     assertMarkdown(results.arrayenums)
       .contains('| `["P","M"]` | Post Meridiem? |');
   });
+
+  it('Object Enums Schema looks OK', () => {
+    assertMarkdown(results.objectenums)
+      .contains('| `"default"`')
+      .contains('| `null`')
+      .contains('| No value')
+      .contains('| `{"mode":"fast"}`')
+      .contains('| Fast mode')
+      .contains('| `{"mode":"slow"}`')
+      .contains('| `{"nested":{"list":[1,{"a":null}]}}`');
+  });
 });
 
 describe('Testing Markdown Builder: custom attributes', () => {
